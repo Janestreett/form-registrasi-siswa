@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Registrasi Siswa — Akmal Fahreza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --surface:#131315;
+    --gold:#c9a24b;
+    --gold-bright:#e8cd82;
+    --sage:#8fa894;
+    --text:#ece7dd;
+    --muted:#8b8b8f;
+    --hair:#2a2a2d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-weight:300;
+    min-height:100vh;
+  }
+
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:9vh 6vw 10vh;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"— "; color:var(--gold);}
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(36px, 7vw, 56px);
+    line-height:1.05;
+    margin-bottom:14px;
+  }
+  h1 em{ font-style:italic; color:var(--gold-bright); font-weight:400; }
+  .sub{ color:var(--muted); font-size:14.5px; line-height:1.7; max-width:480px; margin-bottom:56px; }
+
+  form{ display:flex; flex-direction:column; gap:36px; }
+
+  fieldset{ border:none; }
+  legend, .field-label{
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:14px; display:block;
+  }
+
+  input[type="text"], select, textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--hair);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    font-weight:300;
+    padding:10px 2px;
+    outline:none;
+    transition:border-color 0.3s ease;
+  }
+  input[type="text"]::placeholder, textarea::placeholder{ color:#55555a; }
+  input[type="text"]:focus, select:focus, textarea:focus{ border-color:var(--gold); }
+
+  select{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23c9a24b'%3E%3Cpath d='M5.5 7.5l4.5 5 4.5-5z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 2px center;
+    background-size:16px;
+    padding-right:24px;
+  }
+  select option{ background:var(--surface); color:var(--text); }
+
+  textarea{ resize:vertical; min-height:96px; line-height:1.6; }
+
+  /* radio + checkbox */
+  .option-row{
+    display:flex; flex-wrap:wrap; gap:14px 32px;
+  }
+  .option-item{
+    display:flex; align-items:center; gap:10px;
+    font-size:15px; color:var(--text);
+    cursor:pointer;
+  }
+  .option-item input[type="radio"], .option-item input[type="checkbox"]{
+    appearance:none; -webkit-appearance:none;
+    width:16px; height:16px;
+    border:1px solid var(--muted);
+    background:transparent;
+    display:inline-block;
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:border-color 0.25s ease;
+  }
+  .option-item input[type="radio"]{ border-radius:50%; }
+  .option-item input[type="checkbox"]{ border-radius:2px; }
+  .option-item input:checked{ border-color:var(--gold); }
+  .option-item input[type="radio"]:checked::after{
+    content:""; position:absolute; inset:3px; border-radius:50%; background:var(--gold);
+  }
+  .option-item input[type="checkbox"]:checked::after{
+    content:""; position:absolute; left:4px; top:1px; width:5px; height:9px;
+    border:solid var(--gold); border-width:0 2px 2px 0; transform:rotate(45deg);
+  }
+
+  .submit-btn{
+    margin-top:12px;
+    align-self:flex-start;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    font-family:'Cormorant Garamond', serif;
+    font-size:18px;
+    font-style:italic;
+    letter-spacing:0.02em;
+    padding:12px 34px;
+    cursor:pointer;
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+  .submit-btn:hover{ background:var(--gold); color:#0a0a0b; }
+
+  .result{
+    margin-top:48px;
+    padding:26px 28px;
+    border:1px solid var(--hair);
+    background:var(--surface);
+    display:none;
+  }
+  .result.show{ display:block; }
+  .result-title{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:19px;
+    color:var(--sage); margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--hair);
+  }
+  .result dt{ font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-top:14px; }
+  .result dt:first-of-type{ margin-top:0; }
+  .result dd{ font-size:15.5px; color:var(--text); margin-top:3px; }
+
+  footer{
+    max-width:640px; margin:0 auto; padding:0 6vw 6vh;
+    color:var(--muted); font-size:12px; letter-spacing:0.05em;
+    display:flex; justify-content:space-between;
+  }
+  footer .gold{ color:var(--gold); }
+
+  @media (max-width:480px){
+    footer{ flex-direction:column; gap:6px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="eyebrow">Tugas 2</div>
+    <h1>Form Registrasi <em>Siswa</em></h1>
+    <p class="sub">Isi data di bawah ini untuk registrasi. Semua data hanya diproses di browser kamu sendiri — tidak dikirim ke server mana pun.</p>
+
+    <form id="regForm">
+
+      <div>
+        <label class="field-label" for="nama">Nama</label>
+        <input type="text" id="nama" name="nama" placeholder="Tulis nama lengkapmu" required>
+      </div>
+
+      <div>
+        <label class="field-label" for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Buat password" minlength="6" required>
+      </div>
+
+      <fieldset>
+        <legend>Gender</legend>
+        <div class="option-row">
+          <label class="option-item">
+            <input type="radio" name="gender" value="Laki-laki" required>
+            Laki-laki
+          </label>
+          <label class="option-item">
+            <input type="radio" name="gender" value="Perempuan">
+            Perempuan
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hobi</legend>
+        <div class="option-row">
+          <label class="option-item"><input type="checkbox" name="hobi" value="Membaca">Membaca</label>
+          <label class="option-item"><input type="checkbox" name="hobi" value="Olahraga">Olahraga</label>
+          <label class="option-item"><input type="checkbox" name="hobi" value="Investasi &amp; Saham">Investasi &amp; Saham</label>
+          <label class="option-item"><input type="checkbox" name="hobi" value="Desain">Desain</label>
+          <label class="option-item"><input type="checkbox" name="hobi" value="Programming">Programming</label>
+          <label class="option-item"><input type="checkbox" name="hobi" value="Musik">Musik</label>
+        </div>
+      </fieldset>
+
+      <div>
+        <label class="field-label" for="kelas">Kelas</label>
+        <select id="kelas" name="kelas" required>
+          <option value="" disabled selected>Pilih kelas</option>
+          <option value="X PPLG">X PPLG</option>
+          <option value="XI RPL">XI RPL</option>
+          <option value="XII PPLG">XII PPLG</option>
+          <option value="XII RPL">XII RPL</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="field-label" for="alamat">Alamat</label>
+        <textarea id="alamat" name="alamat" placeholder="Tulis alamat domisili (cukup kota/kecamatan)" required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Daftar</button>
+    </form>
+
+    <div class="result" id="result">
+      <div class="result-title">Ringkasan Pendaftaran</div>
+      <dl id="resultBody"></dl>
+    </div>
+  </div>
+
+  <footer>
+    <span>Akmal Fahreza &mdash; Tugas 2, Form Registrasi Siswa</span>
+    <span class="gold">XII PPLG</span>
+  </footer>
+
+<script>
+  const form = document.getElementById('regForm');
+  const result = document.getElementById('result');
+  const resultBody = document.getElementById('resultBody');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const nama = document.getElementById('nama').value.trim();
+    const password = document.getElementById('password').value;
+    const gender = form.querySelector('input[name="gender"]:checked');
+    const hobiChecked = Array.from(form.querySelectorAll('input[name="hobi"]:checked')).map(el => el.value);
+    const kelas = document.getElementById('kelas').value;
+    const alamat = document.getElementById('alamat').value.trim();
+
+    const rows = [
+      ['Nama', nama],
+      ['Password', password ? '•'.repeat(password.length) : '-'],
+      ['Gender', gender ? gender.value : '-'],
+      ['Hobi', hobiChecked.length ? hobiChecked.join(', ') : '-'],
+      ['Kelas', kelas],
+      ['Alamat', alamat]
+    ];
+
+    resultBody.innerHTML = rows.map(function(r){
+      return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
+    }).join('');
+
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+
+</body>
+</html>
